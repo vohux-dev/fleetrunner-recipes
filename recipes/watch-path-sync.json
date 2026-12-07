@@ -1,0 +1,8 @@
+{
+  "label": "com.example.watch-path-sync",
+  "description": "Trigger an incremental sync whenever exports land in the watched dropbox directory",
+  "argv": ["/usr/bin/rsync", "-a", "/Users/dev/Exports/", "/Volumes/Backup/Exports/"],
+  "watchPaths": ["/Users/dev/Exports"],
+  "throttleSeconds": 15,
+  "timeoutSeconds": 120
+}

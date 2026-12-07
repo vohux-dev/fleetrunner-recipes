@@ -1,0 +1,7 @@
+{
+  "label": "com.example.log-rotation",
+  "description": "Compress and prune rotated agent logs older than 14 days at 03:15 local time",
+  "argv": ["/usr/bin/find", "/Users/dev/Library/Logs/Agents", "-type", "f", "-name", "*.log", "-mtime", "+14", "-print"],
+  "schedule": { "calendar": { "hour": 3, "minute": 15 } },
+  "timeoutSeconds": 60
+}

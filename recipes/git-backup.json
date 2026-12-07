@@ -1,0 +1,8 @@
+{
+  "label": "com.example.git-backup",
+  "description": "Mirror local bare repositories every 6 hours without touching SSH agent prompts",
+  "argv": ["/usr/bin/git", "-C", "/Users/dev/Repos/backup.git", "remote", "update", "--prune"],
+  "schedule": { "everySeconds": 21600 },
+  "env": { "GIT_TERMINAL_PROMPT": "0" },
+  "timeoutSeconds": 180
+}
