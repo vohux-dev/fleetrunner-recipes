@@ -1,10 +1,8 @@
 {
   "argv" : [
-    "/usr/bin/curl",
-    "-fsS",
-    "--max-time",
-    "10",
-    "https://licence.vohux.com/health"
+    "/bin/sh",
+    "-c",
+    "set -eu; /usr/bin/curl -fsS --max-time 10 https://support.vohux.com/health >/dev/null && /bin/df -Pk / | /usr/bin/awk 'NR==2 { exit ($4 >= 10485760 ? 0 : 1) }'"
   ],
   "enabled" : false,
   "env" : {
@@ -16,7 +14,7 @@
     "lowPriorityIO" : false,
     "throttleSeconds" : 10
   },
-  "notes" : "Run a nightly deterministic service health probe at 02:00.",
+  "notes" : "Run a nightly deterministic service health probe and verify >= 10 GiB root disk headroom at 02:00.",
   "policy" : {
     "abandonProcessGroup" : false,
     "catchUp" : "none",
