@@ -1,7 +1,51 @@
 {
-  "label": "com.example.log-rotation",
-  "description": "Compress and prune rotated agent logs older than 14 days at 03:15 local time",
-  "argv": ["/usr/bin/find", "/Users/dev/Library/Logs/Agents", "-type", "f", "-name", "*.log", "-mtime", "+14", "-print"],
-  "schedule": { "calendar": { "hour": 3, "minute": 15 } },
-  "timeoutSeconds": 60
+  "argv" : [
+    "/usr/bin/find",
+    "/Users/dev/Library/Logs/Agents",
+    "-type",
+    "f",
+    "-name",
+    "*.log",
+    "-mtime",
+    "+14",
+    "-print"
+  ],
+  "enabled" : false,
+  "env" : {
+
+  },
+  "label" : "com.example.log-rotation",
+  "limits" : {
+    "exitTimeoutSeconds" : 20,
+    "lowPriorityIO" : false,
+    "throttleSeconds" : 10
+  },
+  "notes" : "Prune rotated agent logs older than 14 days at 03:15 local time.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "none",
+    "catchUpMaxMinutes" : 60,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.log-rotation.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.log-rotation.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+      {
+        "hour" : 3,
+        "minute" : 15
+      }
+    ],
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
 }

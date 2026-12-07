@@ -1,8 +1,43 @@
 {
-  "label": "com.example.watch-path-sync",
-  "description": "Trigger an incremental sync whenever exports land in the watched dropbox directory",
-  "argv": ["/usr/bin/rsync", "-a", "/Users/dev/Exports/", "/Volumes/Backup/Exports/"],
-  "watchPaths": ["/Users/dev/Exports"],
-  "throttleSeconds": 15,
-  "timeoutSeconds": 120
+  "argv" : [
+    "/usr/bin/rsync",
+    "-a",
+    "/Users/dev/Exports/",
+    "/Volumes/Backup/Exports/"
+  ],
+  "enabled" : false,
+  "env" : {
+
+  },
+  "label" : "com.example.watch-path-sync",
+  "limits" : {
+    "exitTimeoutSeconds" : 20,
+    "lowPriorityIO" : false,
+    "throttleSeconds" : 10
+  },
+  "notes" : "Trigger an incremental sync whenever exports land in the watched directory.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "none",
+    "catchUpMaxMinutes" : 60,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.watch-path-sync.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.watch-path-sync.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+
+    ],
+    "keepAlive" : "never",
+    "manual" : true,
+    "watchPaths" : [
+      "/Users/dev/Exports"
+    ]
+  }
 }

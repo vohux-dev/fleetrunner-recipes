@@ -1,9 +1,42 @@
 {
-  "label": "com.example.load-governor-crash-breaker",
-  "description": "Background job bounded by FleetRunner QoS/concurrency governor and crash-loop circuit breaker",
-  "argv": ["/opt/homebrew/bin/python3.15", "/Users/dev/Scripts/index_repo.py"],
-  "schedule": { "everySeconds": 900 },
-  "qos": "background",
-  "maxConsecutiveFailures": 3,
-  "timeoutSeconds": 90
+  "argv" : [
+    "/opt/homebrew/bin/python3",
+    "/Users/dev/Scripts/index_repo.py"
+  ],
+  "enabled" : false,
+  "env" : {
+
+  },
+  "label" : "com.example.load-governor-crash-breaker",
+  "limits" : {
+    "exitTimeoutSeconds" : 20,
+    "lowPriorityIO" : false,
+    "throttleSeconds" : 10
+  },
+  "notes" : "Periodic indexing job governed by FleetRunner concurrency governor and crash-loop breaker.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "none",
+    "catchUpMaxMinutes" : 60,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.load-governor-crash-breaker.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.load-governor-crash-breaker.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+
+    ],
+    "interval" : 900,
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
 }
