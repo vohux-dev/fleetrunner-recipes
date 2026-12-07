@@ -1,8 +1,46 @@
 {
-  "label": "com.example.git-backup",
-  "description": "Mirror local bare repositories every 6 hours without touching SSH agent prompts",
-  "argv": ["/usr/bin/git", "-C", "/Users/dev/Repos/backup.git", "remote", "update", "--prune"],
-  "schedule": { "everySeconds": 21600 },
-  "env": { "GIT_TERMINAL_PROMPT": "0" },
-  "timeoutSeconds": 180
+  "argv" : [
+    "/usr/bin/git",
+    "-C",
+    "/Users/dev/Repos/backup.git",
+    "remote",
+    "update",
+    "--prune"
+  ],
+  "enabled" : false,
+  "env" : {
+    "GIT_TERMINAL_PROMPT" : "0"
+  },
+  "label" : "com.example.git-backup",
+  "limits" : {
+    "exitTimeoutSeconds" : 20,
+    "lowPriorityIO" : false,
+    "throttleSeconds" : 10
+  },
+  "notes" : "Mirror local bare repositories every 6 hours without interactive SSH prompts.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "none",
+    "catchUpMaxMinutes" : 60,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.git-backup.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.git-backup.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+
+    ],
+    "interval" : 21600,
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
 }

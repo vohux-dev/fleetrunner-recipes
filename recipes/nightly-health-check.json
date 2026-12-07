@@ -1,7 +1,47 @@
 {
-  "label": "com.example.nightly-health-check",
-  "description": "Run a nightly deterministic service and disk-headroom check at 02:00",
-  "argv": ["/usr/bin/curl", "-fsS", "--max-time", "10", "https://licence.vohux.com/health"],
-  "schedule": { "calendar": { "hour": 2, "minute": 0 } },
-  "timeoutSeconds": 30
+  "argv" : [
+    "/usr/bin/curl",
+    "-fsS",
+    "--max-time",
+    "10",
+    "https://licence.vohux.com/health"
+  ],
+  "enabled" : false,
+  "env" : {
+
+  },
+  "label" : "com.example.nightly-health-check",
+  "limits" : {
+    "exitTimeoutSeconds" : 20,
+    "lowPriorityIO" : false,
+    "throttleSeconds" : 10
+  },
+  "notes" : "Run a nightly deterministic service health probe at 02:00.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "none",
+    "catchUpMaxMinutes" : 60,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.nightly-health-check.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.nightly-health-check.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+      {
+        "hour" : 2,
+        "minute" : 0
+      }
+    ],
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
 }
