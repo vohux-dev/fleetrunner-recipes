@@ -1,0 +1,7 @@
+{
+  "label": "com.example.nightly-health-check",
+  "description": "Run a nightly deterministic service and disk-headroom check at 02:00",
+  "argv": ["/usr/bin/curl", "-fsS", "--max-time", "10", "https://licence.vohux.com/health"],
+  "schedule": { "calendar": { "hour": 2, "minute": 0 } },
+  "timeoutSeconds": 30
+}

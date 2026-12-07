@@ -1,0 +1,9 @@
+{
+  "label": "com.example.load-governor-crash-breaker",
+  "description": "Background job bounded by FleetRunner QoS/concurrency governor and crash-loop circuit breaker",
+  "argv": ["/opt/homebrew/bin/python3.15", "/Users/dev/Scripts/index_repo.py"],
+  "schedule": { "everySeconds": 900 },
+  "qos": "background",
+  "maxConsecutiveFailures": 3,
+  "timeoutSeconds": 90
+}
