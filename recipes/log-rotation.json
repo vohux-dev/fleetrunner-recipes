@@ -1,14 +1,8 @@
 {
   "argv" : [
-    "/usr/bin/find",
-    "/Users/dev/Library/Logs/Agents",
-    "-type",
-    "f",
-    "-name",
-    "*.log",
-    "-mtime",
-    "+14",
-    "-print"
+    "/bin/sh",
+    "-c",
+    "set -eu; [ -n \"${HOME:-}\" ] || exit 1; dir=\"$HOME/Library/Logs/AgentJobs\"; /bin/mkdir -p \"$dir\"; /usr/bin/find \"$dir\" -type f -name '*.log' -mtime +7 -exec /usr/bin/gzip -f {} +; /usr/bin/find \"$dir\" -type f -name '*.gz' -mtime +14 -delete"
   ],
   "enabled" : false,
   "env" : {
@@ -20,7 +14,7 @@
     "lowPriorityIO" : false,
     "throttleSeconds" : 10
   },
-  "notes" : "Prune rotated agent logs older than 14 days at 03:15 local time.",
+  "notes" : "Compress agent logs older than 7 days and prune .gz archives older than 14 days at 03:15 local time.",
   "policy" : {
     "abandonProcessGroup" : false,
     "catchUp" : "none",

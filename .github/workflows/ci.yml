@@ -1,0 +1,35 @@
+name: Validate Recipes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate recipe JSON schemas and shell commands
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import subprocess
+
+          files = sorted(glob.glob("recipes/*.json"))
+          assert len(files) >= 6, f"expected >= 6 recipes, found {len(files)}"
+          for path in files:
+              with open(path, "r", encoding="utf-8") as fh:
+                  doc = json.load(fh)
+              assert doc.get("schemaVersion") == 1, f"{path}: schemaVersion != 1"
+              assert isinstance(doc.get("argv"), list) and doc["argv"], f"{path}: empty argv"
+              assert doc.get("enabled") is False, f"{path}: recipes must default to enabled=false"
+              if doc["argv"][:2] in (["/bin/sh", "-c"], ["/bin/bash", "-c"]):
+                  proc = subprocess.run([doc["argv"][0], "-n", "-c", doc["argv"][2]], capture_output=True, text=True)
+                  assert proc.returncode == 0, f"{path}: syntax check failed: {proc.stderr}"
+          print(f"Validated {len(files)} FleetRunner recipes.")
+          PY
