@@ -28,8 +28,8 @@ jobs:
               assert doc.get("schemaVersion") == 1, f"{path}: schemaVersion != 1"
               assert isinstance(doc.get("argv"), list) and doc["argv"], f"{path}: empty argv"
               assert doc.get("enabled") is False, f"{path}: recipes must default to enabled=false"
-              if doc["argv"][:2] == ["/bin/sh", "-c"]:
-                  proc = subprocess.run(["/bin/sh", "-n", "-c", doc["argv"][2]], capture_output=True, text=True)
-                  assert proc.returncode == 0, f"{path}: sh -n failed: {proc.stderr}"
+              if doc["argv"][:2] in (["/bin/sh", "-c"], ["/bin/bash", "-c"]):
+                  proc = subprocess.run([doc["argv"][0], "-n", "-c", doc["argv"][2]], capture_output=True, text=True)
+                  assert proc.returncode == 0, f"{path}: syntax check failed: {proc.stderr}"
           print(f"Validated {len(files)} FleetRunner recipes.")
           PY
