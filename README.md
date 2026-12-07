@@ -1,6 +1,6 @@
 # FleetRunner Recipes & AI Agent Guardrails (`vohux-dev/fleetrunner-recipes`)
 
-Curated, Touch ID-governed `launchd` background job recipes and `envKeychain` patterns for **Claude Code**, **Cursor**, **OpenAI Codex**, and **Google Antigravity** using [FleetRunner](https://vohux.com/fleetrunner) (`v0.1.3`).
+Curated, Touch ID-governed `launchd` background job recipes and `envKeychain` patterns for **Claude Code**, **Cursor**, **OpenAI Codex**, and **Google Antigravity** using [FleetRunner](https://vohux.com/fleetrunner) (`v1.0.0`, Developer ID signed & Apple notarized DMG: [FleetRunner-1.0.0.dmg](https://downloads.vohux.com/fleetrunner/FleetRunner-1.0.0.dmg) or `brew install --cask medlars/tap/fleetrunner`).
 
 ## Why Route Agent Jobs Through FleetRunner?
 
