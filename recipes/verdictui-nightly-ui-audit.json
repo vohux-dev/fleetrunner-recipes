@@ -1,0 +1,45 @@
+{
+  "argv" : [
+    "/bin/bash",
+    "-c",
+    "set -euo pipefail; cd /Users/dev/Projects/MyApp && /Users/dev/.local/bin/verdictui check --format sarif --output logs/verdictui-nightly.sarif >/dev/null"
+  ],
+  "enabled" : false,
+  "env" : {
+
+  },
+  "label" : "com.example.verdictui-nightly-ui-audit",
+  "limits" : {
+    "exitTimeoutSeconds" : 180,
+    "lowPriorityIO" : true,
+    "throttleSeconds" : 60
+  },
+  "notes" : "Run a nightly deterministic VerdictUI check across SwiftUI, AppKit, Simulator, and Web targets and emit SARIF 2.1.0 at 02:30.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "none",
+    "catchUpMaxMinutes" : 60,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.verdictui-nightly-ui-audit.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.verdictui-nightly-ui-audit.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+      {
+        "hour" : 2,
+        "minute" : 30
+      }
+    ],
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
+}

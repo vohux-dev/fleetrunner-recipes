@@ -18,6 +18,7 @@ Curated, Touch ID-governed `launchd` background job recipes and `envKeychain` pa
 | **Watch-Path Sync** | `watchPaths` trigger | Debounced local sync without polling | [`recipes/watch-path-sync.json`](recipes/watch-path-sync.json) |
 | **Keychain Secret Binding** | Daily `08:30` | `envKeychain` zero-plaintext injection | [`recipes/keychain-secret-binding.json`](recipes/keychain-secret-binding.json) |
 | **Load Governor & Crash Breaker** | Every 15 minutes | Nice/QoS cap + auto-quarantine on loop | [`recipes/load-governor-crash-breaker.json`](recipes/load-governor-crash-breaker.json) |
+| **Nightly VerdictUI SARIF Audit** | Daily `02:30` | Deterministic UI verification + SARIF 2.1.0 output | [`recipes/verdictui-nightly-ui-audit.json`](recipes/verdictui-nightly-ui-audit.json) |
 
 ## Drop-In Claude Code / Agent Routing Rule
 
