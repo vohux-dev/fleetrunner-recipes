@@ -1,0 +1,46 @@
+{
+  "argv" : [
+    "/usr/bin/curl",
+    "-fsS",
+    "http://127.0.0.1:11434/api/tags"
+  ],
+  "enabled" : false,
+  "env" : {
+
+  },
+  "label" : "com.example.ollama-local-warmup",
+  "limits" : {
+    "exitTimeoutSeconds" : 15,
+    "lowPriorityIO" : false,
+    "throttleSeconds" : 30
+  },
+  "notes" : "Keep local Apple Silicon Ollama daemon warm and health-checked every 30 minutes when on AC power.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "none",
+    "catchUpMaxMinutes" : 30,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "preconditions" : {
+      "requiresACPower" : true
+    },
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.ollama-local-warmup.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.ollama-local-warmup.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+
+    ],
+    "interval" : 1800,
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
+}

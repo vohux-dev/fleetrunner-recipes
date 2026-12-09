@@ -1,0 +1,53 @@
+{
+  "argv" : [
+    "/opt/homebrew/bin/restic",
+    "backup",
+    "/Users/dev/Projects"
+  ],
+  "enabled" : false,
+  "env" : {
+    "RESTIC_REPOSITORY" : "/Volumes/Backups/restic-projects"
+  },
+  "envKeychain" : {
+    "RESTIC_PASSWORD" : "restic-projects-password"
+  },
+  "label" : "com.example.restic-nas-backup",
+  "limits" : {
+    "exitTimeoutSeconds" : 60,
+    "lowPriorityIO" : true,
+    "throttleSeconds" : 60
+  },
+  "notes" : "Encrypted restic snapshot gated on mounted external/NAS volume, AC power, and idle-sleep assertion (v2.0 preconditions).",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "coalesce",
+    "catchUpMaxMinutes" : 720,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "preconditions" : {
+      "preventIdleSleep" : true,
+      "requiresACPower" : true,
+      "requiresMount" : "/Volumes/Backups"
+    },
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.restic-nas-backup.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.restic-nas-backup.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+      {
+        "hour" : 2,
+        "minute" : 15
+      }
+    ],
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
+}
