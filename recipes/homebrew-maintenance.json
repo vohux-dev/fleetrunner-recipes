@@ -1,0 +1,50 @@
+{
+  "argv" : [
+    "/opt/homebrew/bin/brew",
+    "cleanup",
+    "--prune=14"
+  ],
+  "enabled" : false,
+  "env" : {
+    "HOMEBREW_NO_AUTO_UPDATE" : "1"
+  },
+  "label" : "com.example.homebrew-maintenance",
+  "limits" : {
+    "exitTimeoutSeconds" : 30,
+    "lowPriorityIO" : true,
+    "throttleSeconds" : 60
+  },
+  "notes" : "Weekly Homebrew cache pruning gated on network reachability and AC power.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "coalesce",
+    "catchUpMaxMinutes" : 1440,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "preconditions" : {
+      "requiresACPower" : true,
+      "requiresNetwork" : true
+    },
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.homebrew-maintenance.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.homebrew-maintenance.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+      {
+        "hour" : 4,
+        "minute" : 0,
+        "weekday" : 0
+      }
+    ],
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
+}

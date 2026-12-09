@@ -1,0 +1,51 @@
+{
+  "argv" : [
+    "/usr/bin/python3",
+    "/Users/dev/Scripts/morning_digest.py"
+  ],
+  "enabled" : false,
+  "env" : {
+
+  },
+  "envKeychain" : {
+    "OPENAI_API_KEY" : "morning-digest-api-key"
+  },
+  "label" : "com.example.ai-morning-digest",
+  "limits" : {
+    "exitTimeoutSeconds" : 45,
+    "lowPriorityIO" : false,
+    "throttleSeconds" : 60
+  },
+  "notes" : "Weekday 07:30 AI briefing with Keychain secret binding, network precondition, and onFailure notification chaining.",
+  "policy" : {
+    "abandonProcessGroup" : false,
+    "catchUp" : "coalesce",
+    "catchUpMaxMinutes" : 180,
+    "countsAgainstCap" : true,
+    "launchOnlyOnce" : false,
+    "migrateLast" : false,
+    "onFailureNotifyURL" : "https://hooks.slack.com/services/T00000000/B00000000/EXAMPLE",
+    "preconditions" : {
+      "requiresNetwork" : true
+    },
+    "readoptOnRecreate" : false,
+    "runAs" : "user"
+  },
+  "schemaVersion" : 1,
+  "stderr" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.ai-morning-digest.err.log",
+  "stdout" : "/Users/dev/Library/Logs/com.vohux.jobrunner/com.example.ai-morning-digest.out.log",
+  "triggers" : {
+    "atStart" : false,
+    "calendar" : [
+      {
+        "hour" : 7,
+        "minute" : 30
+      }
+    ],
+    "keepAlive" : "never",
+    "manual" : false,
+    "watchPaths" : [
+
+    ]
+  }
+}
